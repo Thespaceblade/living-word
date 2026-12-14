@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import { useReadRouter } from "@/lib/read-nav";
 import {
   useEffect,
   useMemo,
@@ -133,7 +134,7 @@ export function BibleReader({
   books,
   copyrightNotice = null,
 }: Props) {
-  const router = useRouter();
+  const router = useReadRouter();
   const searchParams = useSearchParams();
   const verseFromUrl = Number.parseInt(searchParams.get("verse") ?? "", 10);
   const initialVerse = Number.isFinite(verseFromUrl) ? verseFromUrl : null;

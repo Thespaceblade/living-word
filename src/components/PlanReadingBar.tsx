@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useReadRouter } from "@/lib/read-nav";
 import { useSyncExternalStore, useTransition } from "react";
 import {
   getPlanProgress,
@@ -30,7 +30,7 @@ export function PlanReadingBar({
   chapter,
 }: Props) {
   const plan = getPlan(planId);
-  const router = useRouter();
+  const router = useReadRouter();
   const [pending, startTransition] = useTransition();
   const store = useSyncExternalStore(
     subscribePlans,

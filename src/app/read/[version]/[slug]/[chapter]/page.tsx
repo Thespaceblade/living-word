@@ -18,6 +18,15 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   const catalog = getCatalog();
+  // Single-page reader build: /read/* is served by /read (see src/lib/read-nav.ts),
+  // so emit just one placeholder chapter instead of every chapter of every version.
+  if (process.env.NEXT_PUBLIC_READ_SHELL === "1") {
+    const version = catalog.versions[0];
+    const book = catalog.books[0];
+    return version && book
+      ? [{ version: version.id, slug: book.slug, chapter: "1" }]
+      : [];
+  }
   return catalog.versions.flatMap((version) =>
     catalog.books.flatMap((book) =>
       Array.from({ length: book.chapters }, (_, i) => ({

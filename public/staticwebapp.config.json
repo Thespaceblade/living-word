@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "route": "/read/*", "rewrite": "/read/index.html" }
+  ],
+  "responseOverrides": { "404": { "rewrite": "/404.html" } }
+}
