@@ -79,24 +79,22 @@ Tyndale Open Study Notes © Tyndale House Publishers. Licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 See [tyndaleopenresources.com](https://tyndaleopenresources.com/).
 
-## GitHub Pages
+## Deployment
 
-Living Word can ship as a static site on GitHub Pages (public-domain packs only;
-licensed NIV/ESV/NKJV need a Node host such as Vercel).
-
-1. In the repo: **Settings → Pages → Build and deployment → GitHub Actions**
-2. Push to `main` (or run the **Deploy GitHub Pages** workflow)
-3. Open `https://<user>.github.io/living-word/`
+The live site is a static build on Azure Static Web Apps at
+[livingword.jasonindata.com](https://livingword.jasonindata.com) (public-domain packs only;
+licensed NIV/ESV/NKJV need a Node host such as Vercel). Every push to `main` deploys it
+through the **Deploy to Azure Static Web Apps** workflow, which runs `npm run build:azure`.
 
 Local static build:
 
 ```bash
-npm run build:static
+npm run build:azure
 npx serve out
 ```
 
-The workflow sets `basePath` to `/living-word` and copies `data/processed` into
-`public/data` so commentary, words, lexicon, and search run in the browser.
+The static build copies `data/processed` into `public/data` so commentary, words, lexicon,
+and search run in the browser.
 
 ## How tagging works
 
