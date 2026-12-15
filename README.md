@@ -84,9 +84,10 @@ See [tyndaleopenresources.com](https://tyndaleopenresources.com/).
 The live site is a static build on Azure Static Web Apps at
 [livingword.jasonindata.com](https://livingword.jasonindata.com) (public-domain packs only;
 licensed NIV/ESV/NKJV need a Node host such as Vercel). Every push to `main` deploys it
-through the **Deploy to Azure Static Web Apps** workflow, which runs `npm run build:azure`.
+through the **Deploy to Azure Static Web Apps** workflow, which moves `src/app/api` aside
+(API routes can't be statically exported) and runs `npm run build:azure`.
 
-Local static build:
+Local static build (move `src/app/api` out of the tree first, as the workflow does):
 
 ```bash
 npm run build:azure
