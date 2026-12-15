@@ -94,8 +94,9 @@ a {
 
 .shell {
   display: block;
-  height: 100vh;
-  min-height: 100vh;
+  /* Leave room for the shared JasonInData bar above the reader. */
+  height: calc(100vh - var(--jid-bar-h, 0px));
+  min-height: calc(100vh - var(--jid-bar-h, 0px));
   overflow: hidden;
   background: #fff;
 }
@@ -118,7 +119,7 @@ a {
 /* bible.com-style top reader chrome */
 .reader-bar {
   position: fixed;
-  top: 0;
+  top: var(--jid-bar-h, 0px);
   left: 0;
   right: 0;
   z-index: 40;
@@ -749,7 +750,7 @@ a {
   flex: 1;
   min-height: 0;
   min-width: 0;
-  height: 100vh;
+  height: calc(100vh - var(--jid-bar-h, 0px));
   overflow: auto;
 }
 
@@ -1030,7 +1031,7 @@ a {
     transform var(--dur-slow) var(--ease-out),
     opacity var(--dur-med) var(--ease-soft);
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: var(--jid-bar-h, 0px) 0 0 auto;
   width: var(--intel-width);
   max-width: 100%;
   z-index: 30;
