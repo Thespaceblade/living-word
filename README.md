@@ -1,6 +1,14 @@
-# Living Word
+<h1 align="center">Living Word</h1>
 
-Private scripture intel surface with verse-tagged public-domain commentary.
+<p align="center">A clean place to read Scripture, with commentary tagged to every verse.</p>
+
+<p align="center">
+  <a href="https://livingword.jasonindata.com"><b>Start reading</b></a>
+</p>
+
+<a href="https://livingword.jasonindata.com"><img src=".github/images/reader.jpg" width="100%" alt="Living Word"></a>
+
+Six free translations of the whole Protestant canon, original-language word studies, and verse notes, all in one reader.
 
 **Not for public redistribution of third-party copyrighted material.** Local ingest
 only uses public-domain / CC0 sources. Do not point the fetch scripts at
