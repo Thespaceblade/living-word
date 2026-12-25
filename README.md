@@ -1,4 +1,10 @@
-<h1 align="center">Living Word</h1>
+<a href="https://livingword.jasonindata.com">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/images/cover.jpg">
+    <source type="image/avif" srcset=".github/images/cover.avif">
+    <img src=".github/images/cover.webp" width="100%" alt="Living Word: a clean place to read Scripture">
+  </picture>
+</a>
 
 <p align="center">A clean place to read Scripture, with commentary tagged to every verse.</p>
 
